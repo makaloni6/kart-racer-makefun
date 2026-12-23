@@ -46,7 +46,7 @@ export function createRace(track, seed = 1) {
 /** Rivals ease off a touch when far ahead of the player and push on when far behind. */
 function setPace(race, kart) {
   if (kart === race.player) kart.pace = 1;
-  else kart.pace = kart.racer.pace + Math.max(-0.075, Math.min(0.025, (race.player.progress - kart.progress) / 800));
+  else kart.pace = kart.racer.pace + Math.max(-0.12, Math.min(0.01, (race.player.progress - kart.progress) / 420));
 }
 
 function rescueIfStuck(kart, track, dt) {

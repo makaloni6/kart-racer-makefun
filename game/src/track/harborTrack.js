@@ -63,8 +63,9 @@ export function createTrack() {
   const line = racingLine(path);
   const itemSpots = [];
   for (const share of ITEM_ROWS) {
-    for (const side of [-6, -3, 0, 3, 6]) {
-      const p = path.at(share * path.length, side);
+    // Two staggered rows, so the tail of the pack still finds a crate.
+    for (const [ahead, side] of [[0, -6], [0, -3], [0, 0], [0, 3], [0, 6], [9, -4.5], [9, -1.5], [9, 1.5], [9, 4.5]]) {
+      const p = path.at(share * path.length + ahead, side);
       itemSpots.push({ x: p.x, z: p.z, y: p.y });
     }
   }

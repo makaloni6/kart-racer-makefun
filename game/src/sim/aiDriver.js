@@ -38,7 +38,7 @@ function avoid(kart, side, race) {
 
 function wantsItem(driver, kart, race, bendAhead, dt) {
   if (kart.item === null) {
-    driver.itemWait = 0.8 + driver.wobble * 0.3;
+    driver.itemWait = (kart === race.player ? 3.5 : 0.8) + driver.wobble * 0.3;
     return false;
   }
   driver.itemWait -= dt;

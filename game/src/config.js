@@ -31,7 +31,7 @@ export const DRIFT_TIERS = [
 export const BOOST = { topSpeed: 50, accel: 62 };
 export const SPIN = { time: 1.0, shield: 1.8, keepSpeed: 0.3 };
 
-export const ITEM_BOX = { respawn: 4, radius: 2.1, roulette: 0.9 };
+export const ITEM_BOX = { respawn: 2.6, radius: 2.1, roulette: 0.9 };
 
 export const ITEMS = {
   gust: { label: 'GUST', hint: 'speed boost', color: '#39d0ff' },
@@ -44,13 +44,13 @@ export const ITEMS = {
 /** The cast. Index 0 is the player; pace is a share of the shared top speed. */
 export const RACERS = [
   { name: 'YOU', color: [0.95, 0.2, 0.13], css: '#ff4630', hat: 'kite', pace: 1.0, lane: 0 },
-  { name: 'BRINE', color: [0.12, 0.4, 0.95], css: '#3d7dff', hat: 'fin', pace: 0.952, lane: -0.3 },
-  { name: 'TANSY', color: [1.0, 0.77, 0.05], css: '#ffcb1f', hat: 'ears', pace: 0.946, lane: 0.35 },
-  { name: 'KELP', color: [0.13, 0.7, 0.3], css: '#2fd069', hat: 'spikes', pace: 0.94, lane: -0.5 },
-  { name: 'MOTH', color: [0.56, 0.25, 0.88], css: '#a864ff', hat: 'ears', pace: 0.934, lane: 0.55 },
-  { name: 'SORREL', color: [1.0, 0.42, 0.7], css: '#ff7bbd', hat: 'spikes', pace: 0.928, lane: -0.15 },
-  { name: 'FLINT', color: [0.2, 0.22, 0.27], css: '#aab4c4', hat: 'fin', pace: 0.921, lane: 0.2 },
-  { name: 'JUNO', color: [0.05, 0.78, 0.8], css: '#27dfe0', hat: 'kite', pace: 0.914, lane: 0.6 },
+  { name: 'BRINE', color: [0.12, 0.4, 0.95], css: '#3d7dff', hat: 'fin', pace: 0.940, lane: -0.3 },
+  { name: 'TANSY', color: [1.0, 0.77, 0.05], css: '#ffcb1f', hat: 'ears', pace: 0.934, lane: 0.35 },
+  { name: 'KELP', color: [0.13, 0.7, 0.3], css: '#2fd069', hat: 'spikes', pace: 0.928, lane: -0.5 },
+  { name: 'MOTH', color: [0.56, 0.25, 0.88], css: '#a864ff', hat: 'ears', pace: 0.922, lane: 0.55 },
+  { name: 'SORREL', color: [1.0, 0.42, 0.7], css: '#ff7bbd', hat: 'spikes', pace: 0.916, lane: -0.15 },
+  { name: 'FLINT', color: [0.2, 0.22, 0.27], css: '#aab4c4', hat: 'fin', pace: 0.909, lane: 0.2 },
+  { name: 'JUNO', color: [0.05, 0.78, 0.8], css: '#27dfe0', hat: 'kite', pace: 0.902, lane: 0.6 },
 ];
 
 export const BEST_KEY = 'kite-harbor-gp.best-time';
