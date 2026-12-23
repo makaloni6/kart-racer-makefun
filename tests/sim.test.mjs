@@ -6,6 +6,7 @@ import { createRace, stepRace } from '../game/src/sim/race.js';
 import { hitKart, spinAngle } from '../game/src/sim/kart.js';
 import { giveBoost } from '../game/src/sim/drift.js';
 import { createTrack } from '../game/src/track/harborTrack.js';
+import { createKeyDriver } from './keyDriver.mjs';
 
 const track = createTrack();
 const idle = { steer: 0, throttle: 0, brake: false, drift: false, useItem: false };
@@ -125,4 +126,21 @@ test('drifting a bend pays spark boosts on release, on every tier', () => {
   }
   console.log(`drift boosts paid in 80 s: tier 1 x${paid[1]}, tier 2 x${paid[2]}`);
   assert.ok(paid[1] > 5 && paid[2] > 5);
+});
+
+test('a person at the keyboard can win, and learning to drift is what gets them there', () => {
+  const places = [0, 1].map((skill) => {
+    const result = [];
+    for (let seed = 1; seed <= 12; seed += 1) {
+      const race = startedRace(seed);
+      const keys = createKeyDriver(skill);
+      while (race.player.finishTime === null && race.time < 200) stepRace(race, keys(race), STEP);
+      result.push(race.player.place);
+    }
+    return result;
+  });
+  console.log(`keyboard driver places: steering only ${places[0].join(' ')}; with drifts and items ${places[1].join(' ')}`);
+  const mean = (list) => list.reduce((sum, v) => sum + v, 0) / list.length;
+  assert.ok(places[1].includes(1));
+  assert.ok(mean(places[1]) < mean(places[0]) - 1.5);
 });

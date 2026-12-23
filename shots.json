@@ -1,6 +1,6 @@
 [
-  { "name": "1-cover.jpg", "query": "?shot=cover&seed=1" },
+  { "name": "1-cover.jpg", "query": "?shot=moment&seed=521&t=42.35" },
   { "name": "2-grid.jpg", "query": "?shot=grid&seed=1" },
-  { "name": "3-drift-hit.jpg", "query": "?shot=drift&seed=1" },
-  { "name": "4-finish.jpg", "query": "?shot=finish&seed=1" }
+  { "name": "3-drift-hit.jpg", "query": "?shot=moment&seed=700&t=87.82" },
+  { "name": "4-finish.jpg", "query": "?shot=finish&seed=36" }
 ]

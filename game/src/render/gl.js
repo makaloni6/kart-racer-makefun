@@ -96,7 +96,7 @@ uniform mat4 uView;
 out vec3 vShape;
 out vec4 vColor;
 void main() { vShape = aShape; vColor = aColor; gl_Position = uView * vec4(aPos, 1.0); }`;
-// Shape z picks the look: 0 flat quad, 1 soft puff, 2 ring, 3 bubble shell.
+// Shape z picks the look: 0 flat quad, 1 soft puff, 2 ring, 3 bubble shell, 4 star.
 const SOFT_FS = `#version 300 es
 precision mediump float;
 in vec3 vShape;
@@ -105,7 +105,8 @@ out vec4 outColor;
 void main() {
   float r = length(vShape.xy);
   float a = 1.0;
-  if (vShape.z > 2.5) a = r > 1.0 ? 0.0 : 0.16 + 0.84 * pow(r, 5.0) + 0.7 * smoothstep(0.24, 0.05, length(vShape.xy - vec2(-0.4, 0.45)));
+  if (vShape.z > 3.5) a = r < 0.62 + 0.36 * cos(5.0 * atan(vShape.x, vShape.y)) ? 1.0 : 0.0;
+  else if (vShape.z > 2.5) a = r > 1.0 ? 0.0 : 0.16 + 0.84 * pow(r, 5.0) + 0.7 * smoothstep(0.24, 0.05, length(vShape.xy - vec2(-0.4, 0.45)));
   else if (vShape.z > 1.5) a = smoothstep(0.62, 0.78, r) * smoothstep(1.0, 0.9, r);
   else if (vShape.z > 0.5) a = smoothstep(1.0, 0.35, r);
   outColor = vec4(vColor.rgb, vColor.a * min(a, 1.0));

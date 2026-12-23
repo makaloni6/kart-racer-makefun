@@ -58,7 +58,7 @@ export function createScene(graphics, track) {
     for (const kart of race.karts) kartParts(kart, time, dt, solids);
     for (const box of race.items.boxes) {
       const grow = box.wait > 0 ? Math.max(0, 1 - box.wait / (ITEM_BOX.respawn * 0.12)) : 1;
-      if (grow > 0) solids.push({ mesh: props.crate, model: place(box.x, box.y + 1.45 + Math.sin(time * 2.4 + box.x) * 0.16, box.z, time * 1.1 + box.z, 0, 0, grow) });
+      if (grow > 0) solids.push({ mesh: props.crate, model: place(box.x, box.y + 1.45 + Math.sin(time * 2.4 + box.x) * 0.16, box.z, time * 1.1 + box.z, 0, 0, grow * 1.2) });
     }
     for (const top of race.items.tops) solids.push({ mesh: props.top, model: place(top.x, top.y + 0.1, top.z, time * 22, 0.12, 0, 1.15) });
     for (const drop of race.items.jellies) solids.push({ mesh: props.jelly, model: place(drop.x, drop.y + Math.abs(Math.sin(time * 4)) * 0.12, drop.z, drop.owner.heading + 3) });

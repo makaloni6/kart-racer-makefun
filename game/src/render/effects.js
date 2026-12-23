@@ -6,6 +6,7 @@ const FLAT = 0;
 const PUFF = 1;
 const RING = 2;
 const SHELL = 3;
+const STAR = 4;
 const MAX_SKIDS = 420;
 
 export function createEffects() {
@@ -65,7 +66,7 @@ export function createEffects() {
   function react(event) {
     const k = event.kart;
     if (event.type === 'crate') burst(event.x, event.y, event.z, [[0.3, 0.8, 1, 1], [1, 0.88, 0.3, 1], [1, 1, 1, 1]], 22, 15, 0.34);
-    if (event.type === 'hit') burst(k.x, k.y + 0.6, k.z, [[1, 0.9, 0.3, 1], [1, 0.4, 0.25, 1], [1, 1, 1, 1]], 30, 17, 0.42);
+    if (event.type === 'hit') burst(k.x, k.y + 0.6, k.z, [[1, 0.9, 0.3, 1], [1, 0.4, 0.25, 1], [1, 1, 1, 1]], 20, 15, 0.3);
     if (event.type === 'burst') puff(event.x, event.y + 1.5, event.z, 0, 0, 0, 1, 8, 0.28, [1, 0.95, 0.7, 0.85]);
     if (event.type === 'pop') burst(k.x, k.y + 0.6, k.z, [[0.6, 1, 0.9, 1]], 18, 12, 0.3);
     if (event.type === 'splash') burst(k.x, 0, k.z, [[0.85, 0.97, 1, 1], [0.4, 0.8, 0.95, 1]], 50, 20, 0.7);
@@ -114,6 +115,14 @@ export function createEffects() {
     };
     const sprites = puffs.map((p) => ({ ...p, kind: PUFF, tone: [p.color[0], p.color[1], p.color[2], p.color[3] * Math.min(1, (1 - p.age / p.life) * 1.8)] }));
     for (const kart of race.karts) if (kart.bubble && kart.rescue <= 0) sprites.push({ x: kart.x, y: kart.y + 1.1, z: kart.z, size: 2.15, kind: SHELL, tone: [0.55, 1, 0.92, 0.85] });
+    // Three stars circle the head of anyone mid-spin.
+    for (const kart of race.karts) {
+      if (kart.spin <= 0) continue;
+      for (let i = 0; i < 3; i += 1) {
+        const a = race.clock * 9 + (i * Math.PI * 2) / 3;
+        sprites.push({ x: kart.x + Math.cos(a) * 1.3, y: kart.y + 2.6, z: kart.z + Math.sin(a) * 1.3, size: 0.42, kind: STAR, tone: [1, 0.88, 0.2, 1] });
+      }
+    }
     for (const p of sprites) p.away = (p.x - eye[0]) ** 2 + (p.y - eye[1]) ** 2 + (p.z - eye[2]) ** 2;
     sprites.sort((a, b) => b.away - a.away);
     for (const p of sprites) if (p.away > 4) face(p.x, p.y, p.z, p.size, p.kind, p.tone);

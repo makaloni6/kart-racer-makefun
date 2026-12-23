@@ -132,7 +132,8 @@ export function createHud(track) {
         c.fill();
       } else {
         const size = Math.max(11, Math.min(19, 260 / depth));
-        text(c, `${kart.place} ${kart.racer.name}`, x, y, size, kart.racer.css, 'center');
+        if (kart.spin > 0) text(c, 'SPIN!', x, y - 6, Math.min(34, size * 1.7), '#ffe14a', 'center');
+        else text(c, `${kart.place} ${kart.racer.name}`, x, y, size, kart.racer.css, 'center');
       }
     }
   }

@@ -1,3 +1,4 @@
+// (The window is small so that software rendering keeps up with real time.)
 // Plays a real race in Chromium with real key presses and checks the screens, the rules and the network.
 //   node tools/playcheck.mjs [seed]
 import { spawn } from 'node:child_process';
@@ -42,14 +43,14 @@ const look = () => {
   const near = race.karts.some((k) => k !== p && k.progress > p.progress && k.progress < p.progress + 45);
   return {
     screen, phase: race.phase, clock: race.clock, time: race.time, lap: p.lap, place: p.place, item: p.item, boost: p.boost, spins: p.spinsTaken, route: p.onRoute?.name ?? null, drift: p.drift,
-    rank: 1 + race.karts.filter((k) => k !== p && (k.finishTime ?? 1e9) - k.progress / 1e6 < (p.finishTime ?? 1e9) - p.progress / 1e6).length,
-    left: error < -0.05, right: error > 0.05, slide: !leaping && ((p.drift === 0 && Math.abs(bend) > 0.8 && Math.abs(error) > 0.12) || (p.drift !== 0 && bend * p.drift > 0.3)),
+    rank: 1 + race.karts.filter((k) => k !== p && (k.finishTime ?? 1e4 - k.progress) < (p.finishTime ?? 1e4 - p.progress)).length,
+    left: error < -0.05, right: error > 0.05, slide: !leaping && (p.drift === 0 ? Math.abs(bend) > 0.7 && error * Math.sign(bend) > 0.24 : error * p.drift > -0.08),
     use: p.item !== null && (leaping ? p.onRoute === leap : strong ? !(before > 0 && before < 260) && Math.abs(bend) < 0.3 : p.item === 'top' ? near : true),
   };
 };
 
 try {
-  const page = await browser.newPage({ viewport: { width: 1280, height: 720 } });
+  const page = await browser.newPage({ viewport: { width: 426, height: 240 } });
   const requests = [];
   page.on('request', (r) => requests.push(r.url()));
   page.on('pageerror', (e) => problems.push(`page error: ${e.message}`));
@@ -59,7 +60,7 @@ try {
   check((await page.evaluate(look)).screen === 'title', 'opens on the title screen');
   await page.waitForTimeout(500);
   if (process.env.TITLE_SHOT) await page.screenshot({ path: process.env.TITLE_SHOT });
-  await page.mouse.click(640, 350);
+  await page.mouse.click(213, 117);
   await page.waitForTimeout(400);
   let now = await page.evaluate(look);
   check(now.screen === 'race' && now.phase === 'countdown', 'the RACE button starts a countdown by mouse');
@@ -96,10 +97,10 @@ try {
     await hold('KeyD', now.right);
     await hold('Space', now.slide);
     if (now.use) await page.keyboard.press('KeyE');
-    await page.waitForTimeout(25);
+    await page.waitForTimeout(8);
   }
   for (const key of [...down]) await hold(key, false);
-  check(now.screen === 'results', `three laps end on the results screen (place ${now.place}, ${now.time.toFixed(2)} s, ${seen.frames} looks)`);
+  check(now.screen === 'results', `three laps end on the results screen (place ${now.place}, ${now.time.toFixed(2)} s, ${seen.frames} looks in ${((Date.now() - began) / 1000).toFixed(0)} s)`);
   check([1, 2, 3].every((lap) => seen.laps.has(lap)), 'the lap counter went 1, 2, 3');
   check(!seen.misranked, 'the place shown always matched the order on the road');
   check(seen.items.size > 0 && seen.used > 0, `picked up ${[...seen.items].join(', ')} and used ${seen.used}`);
