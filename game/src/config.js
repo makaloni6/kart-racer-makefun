@@ -1,61 +1,56 @@
-// Every tuning number and colour in one place. The playfield is a fixed 1280x720 logical area;
-// the renderer scales it to the window, so no rule below depends on the screen size.
+// Every tuning number of Kite Harbor GP in one place. Distances are metres, times are seconds.
 
-export const FIELD = { width: 1280, height: 720, groundY: 664 };
-
-/** The simulation's fixed step, in seconds: 60 updates a second whatever the display's rate. */
+export const TITLE = 'KITE HARBOR GP';
 export const STEP = 1 / 60;
+export const RACE = { laps: 3, karts: 8, countdown: 3.6 };
 
-export const PLAYER = {
-  width: 72,
-  height: 24,
-  speed: 560,
-  invulnerable: 1.5,
+export const DRIVE = {
+  topSpeed: 36,
+  reverseSpeed: 9,
+  accel: 19,
+  brake: 42,
+  coast: 9,
+  turnRate: 1.42,
+  driftTurn: 1.22,
+  driftSteer: 0.8,
+  driftMinSpeed: 17,
+  driftSlip: 0.5,
+  offroadTop: 17,
+  sandTop: 27,
+  offroadDrag: 34,
+  gravity: 30,
+  radius: 1.25,
 };
 
-export const LIVES = 3;
+/** Seconds of drift that arm each spark tier, and the boost each one pays out on release. */
+export const DRIFT_TIERS = [
+  { charge: 0.75, boost: 0.75, color: [0.35, 0.8, 1.0] },
+  { charge: 1.65, boost: 1.45, color: [1.0, 0.62, 0.15] },
+];
 
-export const BLOCK = {
-  minWidth: 40,
-  maxWidth: 110,
-  height: 36,
-  speed: 240,
-  speedPerLevel: 30,
-  speedJitter: 90,
-  interval: 0.55,
-  intervalScale: 0.88,
-  minInterval: 0.14,
-  dodgePoints: 1,
+export const BOOST = { topSpeed: 50, accel: 62 };
+export const SPIN = { time: 1.0, shield: 1.8, keepSpeed: 0.3 };
+
+export const ITEM_BOX = { respawn: 4, radius: 2.1, roulette: 0.9 };
+
+export const ITEMS = {
+  gust: { label: 'GUST', hint: 'speed boost', color: '#39d0ff' },
+  top: { label: 'SPIN TOP', hint: 'seeks the kart ahead', color: '#ff5a4d' },
+  jelly: { label: 'JELLY', hint: 'drop it behind', color: '#b06bff' },
+  bubble: { label: 'BUBBLE', hint: 'blocks one hit', color: '#7dffc8' },
+  storm: { label: 'STORM KITE', hint: 'comeback ride', color: '#ffc928' },
 };
 
-export const COIN = {
-  size: 24,
-  speed: 190,
-  speedPerLevel: 14,
-  interval: 1.4,
-  intervalJitter: 0.8,
-  points: 10,
-};
+/** The cast. Index 0 is the player; pace is a share of the shared top speed. */
+export const RACERS = [
+  { name: 'YOU', color: [0.95, 0.2, 0.13], css: '#ff4630', hat: 'kite', pace: 1.0, lane: 0 },
+  { name: 'BRINE', color: [0.12, 0.4, 0.95], css: '#3d7dff', hat: 'fin', pace: 0.952, lane: -0.3 },
+  { name: 'TANSY', color: [1.0, 0.77, 0.05], css: '#ffcb1f', hat: 'ears', pace: 0.946, lane: 0.35 },
+  { name: 'KELP', color: [0.13, 0.7, 0.3], css: '#2fd069', hat: 'spikes', pace: 0.94, lane: -0.5 },
+  { name: 'MOTH', color: [0.56, 0.25, 0.88], css: '#a864ff', hat: 'ears', pace: 0.934, lane: 0.55 },
+  { name: 'SORREL', color: [1.0, 0.42, 0.7], css: '#ff7bbd', hat: 'spikes', pace: 0.928, lane: -0.15 },
+  { name: 'FLINT', color: [0.2, 0.22, 0.27], css: '#aab4c4', hat: 'fin', pace: 0.921, lane: 0.2 },
+  { name: 'JUNO', color: [0.05, 0.78, 0.8], css: '#27dfe0', hat: 'kite', pace: 0.914, lane: 0.6 },
+];
 
-/** Seconds of play per level, and the last level: speeds and spawn rates stop growing there. */
-export const LEVEL = { seconds: 12, max: 12 };
-
-/** How many falling things can exist at once; the pool is allocated once, at boot. */
-export const POOL_SIZE = 64;
-
-export const PALETTE = {
-  backdrop: '#11141b',
-  sky: '#1b1f2a',
-  ground: '#2a3040',
-  player: '#4fc3f7',
-  block: '#e5534b',
-  coin: '#f2c94c',
-  panel: '#252b38',
-  text: '#eef1f5',
-  muted: '#8b93a3',
-};
-
-export const FONT = 'system-ui, -apple-system, "Segoe UI", sans-serif';
-
-/** Where the best score is kept between visits (this browser only). */
-export const BEST_KEY = 'block-dodger.best';
+export const BEST_KEY = 'kite-harbor-gp.best-time';
